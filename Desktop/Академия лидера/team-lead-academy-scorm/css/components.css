@@ -1093,7 +1093,7 @@ textarea {
 /* ========== HAMBURGER MENU BUTTON ========== */
 
 .hamburger-btn {
-  display: none;
+  display: flex;
   flex-direction: column;
   background: none;
   border: none;
