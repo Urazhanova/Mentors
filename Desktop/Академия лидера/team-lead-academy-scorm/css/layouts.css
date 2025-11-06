@@ -62,21 +62,25 @@ body {
 @media (max-width: var(--breakpoint-tablet)) {
   .header {
     padding: 0 var(--container-padding-mobile);
-    height: auto;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-md);
-    padding: var(--space-md);
+    height: var(--header-height);
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0 var(--space-md);
   }
 
   .header-logo {
-    width: 100%;
+    width: auto;
+    flex: 1;
     justify-content: flex-start;
   }
 
   .header-progress {
-    width: 100%;
-    text-align: right;
+    display: none;
+  }
+
+  .hamburger-btn {
+    margin-left: auto;
   }
 }
 
