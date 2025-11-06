@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug - Team Lead Academy</title>
+  <!-- Font Awesome Icons (local) -->
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .debug-panel {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+    }
+    .log-entry {
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      word-wrap: break-word;
+    }
+    .log-info { background: #e3f2fd; color: #1565c0; }
+    .log-success { background: #e8f5e9; color: #2e7d32; }
+    .log-error { background: #ffebee; color: #c62828; }
+    .log-warn { background: #fff3e0; color: #e65100; }
+    h1 { color: #333; }
+    h2 { color: #666; margin-top: 30px; }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 14px;
+    }
+    button:hover { background: #0056b3; }
+    #logContainer {
+      max-height: 400px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    #appContainer {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      min-height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Team Lead Academy - Debug</h1>
+
+  <div class="debug-panel">
+    <h2>Quick Diagnostics</h2>
+    <button onclick="runFullDiagnostics()">🔍 Run Full Diagnostics</button>
+    <button onclick="clearLogs()">Clear Logs</button>
+  </div>
+
+  <div class="debug-panel">
+    <h2>Manual Tests</h2>
+    <button onclick="testFonts()">Test Fonts</button>
+    <button onclick="testJSON()">Test JSON</button>
+    <button onclick="testModules()">Test Modules</button>
+    <button onclick="loadApp()">Load App</button>
+  </div>
+
+  <div class="debug-panel">
+    <h2>Debug Logs</h2>
+    <div id="logContainer"></div>
+  </div>
+
+  <h2>Application Container</h2>
+  <div id="appContainer">
+    <div id="mainContent" style="min-height: 400px; padding: 10px;">
+      Waiting for content...
+    </div>
+  </div>
+
+  <script>
+    var logs = [];
+
+    function log(type, msg) {
+      var time = new Date().toLocaleTimeString();
+      logs.push(time + ' [' + type + '] ' + msg);
+      renderLogs();
+      console.log('[' + type + '] ' + msg);
+    }
+
+    function renderLogs() {
+      var html = '';
+      for (var i = 0; i < logs.length; i++) {
+        var line = logs[i];
+        var type = 'info';
+        if (line.indexOf('[SUCCESS]') > -1) type = 'success';
+        if (line.indexOf('[ERROR]') > -1) type = 'error';
+        if (line.indexOf('[WARN]') > -1) type = 'warn';
+        html += '<div class="log-entry log-' + type + '">' + line + '</div>';
+      }
+      document.getElementById('logContainer').innerHTML = html;
+      document.getElementById('logContainer').scrollTop = 999999;
+    }
+
+    function clearLogs() {
+      logs = [];
+      renderLogs();
+    }
+
+    function runFullDiagnostics() {
+      log('INFO', '========== STARTING FULL DIAGNOSTICS ==========');
+
+      // 1. Check browser environment
+      log('INFO', 'User Agent: ' + navigator.userAgent);
+
+      // 2. Check if modules loaded
+      setTimeout(function() {
+        testModules();
+      }, 100);
+
+      // 3. Check JSON
+      setTimeout(function() {
+        testJSON();
+      }, 500);
+
+      // 4. Check page state
+      setTimeout(function() {
+        var mainContent = document.getElementById('mainContent');
+        if (mainContent) {
+          log('INFO', 'mainContent div found');
+          log('INFO', 'mainContent innerHTML length: ' + mainContent.innerHTML.length);
+          if (mainContent.innerHTML.length === 0) {
+            log('WARN', 'mainContent is EMPTY - no screens generated!');
+          }
+        } else {
+          log('ERROR', 'mainContent div NOT FOUND');
+        }
+      }, 1000);
+
+      // 5. Check console for errors
+      var originalError = console.error;
+      var errors = [];
+      console.error = function(msg) {
+        errors.push(msg);
+        originalError.apply(console, arguments);
+      };
+
+      setTimeout(function() {
+        if (errors.length > 0) {
+          log('ERROR', 'Console errors detected: ' + errors.length);
+          for (var i = 0; i < errors.length; i++) {
+            log('ERROR', 'Error ' + (i+1) + ': ' + errors[i]);
+          }
+        } else {
+          log('SUCCESS', 'No console errors detected');
+        }
+      }, 1500);
+    }
+
+    function testFonts() {
+      log('INFO', 'Testing Font Awesome fonts...');
+
+      // Check CSS
+      fetch('fonts/css/all.min.css')
+        .then(function(r) {
+          log('SUCCESS', 'Font Awesome CSS loaded: ' + r.status);
+          return r.text();
+        })
+        .then(function(text) {
+          log('INFO', 'CSS size: ' + text.length + ' bytes');
+        })
+        .catch(function(e) {
+          log('ERROR', 'Failed to load CSS: ' + e.message);
+        });
+
+      // Check fonts
+      var fonts = [
+        'fonts/webfonts/fa-solid-900.woff2',
+        'fonts/webfonts/fa-brands-400.woff2',
+        'fonts/webfonts/fa-regular-400.woff2'
+      ];
+
+      for (var i = 0; i < fonts.length; i++) {
+        (function(font) {
+          fetch(font)
+            .then(function(r) {
+              log('SUCCESS', font.split('/').pop() + ': ' + r.status);
+            })
+            .catch(function(e) {
+              log('ERROR', 'Failed to load ' + font + ': ' + e.message);
+            });
+        })(fonts[i]);
+      }
+
+      // Test icon rendering
+      var testIcon = document.createElement('i');
+      testIcon.className = 'fas fa-star';
+      testIcon.style.fontSize = '24px';
+      testIcon.style.marginTop = '10px';
+      document.getElementById('mainContent').innerHTML = '';
+      document.getElementById('mainContent').appendChild(testIcon);
+      log('INFO', 'Icon test element created');
+    }
+
+    function testJSON() {
+      log('INFO', 'Testing JSON load...');
+      fetch('data/lessons.json')
+        .then(function(r) {
+          log('SUCCESS', 'JSON response: ' + r.status);
+          return r.json();
+        })
+        .then(function(data) {
+          log('SUCCESS', 'JSON parsed. Lessons: ' + data.lessons.length);
+          log('SUCCESS', 'Intro screens: ' + (data.lessons[0] ? data.lessons[0].screens.length : 'N/A'));
+          window.courseData = data;
+        })
+        .catch(function(e) {
+          log('ERROR', 'Failed to load JSON: ' + e.message);
+        });
+    }
+
+    function testModules() {
+      log('INFO', 'Checking modules...');
+      log('INFO', 'Utilities: ' + (typeof Utilities !== 'undefined' ? 'OK' : 'MISSING'));
+      log('INFO', 'SCORM: ' + (typeof SCORM !== 'undefined' ? 'OK' : 'MISSING'));
+      log('INFO', 'Data: ' + (typeof Data !== 'undefined' ? 'OK' : 'MISSING'));
+      log('INFO', 'ScreenRenderer: ' + (typeof ScreenRenderer !== 'undefined' ? 'OK' : 'MISSING'));
+      log('INFO', 'Navigation: ' + (typeof Navigation !== 'undefined' ? 'OK' : 'MISSING'));
+    }
+
+    function loadApp() {
+      log('INFO', 'Loading app...');
+
+      if (typeof Data === 'undefined') {
+        log('ERROR', 'Data module not loaded');
+        return;
+      }
+
+      Data.loadLessonWithScreens(0, function(error, result) {
+        if (error) {
+          log('ERROR', 'Could not load lesson: ' + error.message);
+          return;
+        }
+
+        log('SUCCESS', 'Lesson loaded: ' + result.lesson.title);
+        log('INFO', 'Generating ' + result.lesson.screens.length + ' screens...');
+
+        var mainContent = document.getElementById('mainContent');
+        mainContent.innerHTML = '';
+
+        try {
+          var screens = ScreenRenderer.generateScreens(result.lesson);
+          for (var i = 0; i < screens.length; i++) {
+            mainContent.appendChild(screens[i]);
+          }
+          log('SUCCESS', 'Screens inserted');
+
+          Navigation.screens = Array.from(document.querySelectorAll('.screen'));
+          Navigation.initializeNavigation();
+          log('SUCCESS', 'Navigation ready!');
+        } catch (e) {
+          log('ERROR', 'Failed: ' + e.message);
+        }
+      });
+    }
+
+    window.addEventListener('load', function() {
+      log('SUCCESS', 'Page loaded');
+    });
+  </script>
+
+  <!-- Load modules -->
+  <script src="js/utilities.js"></script>
+  <script src="js/scorm-api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/screen-renderer.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/timeline.js"></script>
+</body>
+</html>

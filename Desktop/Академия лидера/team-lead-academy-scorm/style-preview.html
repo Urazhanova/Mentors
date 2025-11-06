@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview - Updated Heading Styles</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <style>
+    body {
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .demo-section {
+      margin-bottom: 60px;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    .size-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📐 Обновленные размеры заголовков</h1>
+  <p>На этой странице показаны новые размеры заголовков, применённые к курсу.</p>
+
+  <div class="demo-section">
+    <h1>Это заголовок H1 (32px)</h1>
+    <div class="size-info">--h1-size: 32px (без изменений)</div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Это заголовок H2 (28px) — обновлено!</h2>
+    <div class="size-info">--h2-size: 28px (было 24px, +4px)</div>
+  </div>
+
+  <div class="demo-section">
+    <h3>Это заголовок H3 (24px) — обновлено!</h3>
+    <div class="size-info">--h3-size: 24px (было 20px, +4px)</div>
+  </div>
+
+  <div class="demo-section">
+    <h4>Это заголовок H4 (20px) — обновлено!</h4>
+    <div class="size-info">--h4-size: 20px (было 18px, +2px)</div>
+  </div>
+
+  <div style="margin-top: 60px; padding: 20px; background: #e8f5e9; border-radius: 8px;">
+    <h3 style="color: #2e7d32; margin-top: 0;">✓ Статус обновления</h3>
+    <ul style="color: #2e7d32;">
+      <li>✓ Переменные CSS обновлены в /css/variables.css</li>
+      <li>✓ Все экраны используют CSS переменные для размеров</li>
+      <li>✓ Стили автоматически применены ко всем H1-H4</li>
+      <li>✓ Изменения совместимы со всеми типами экранов</li>
+    </ul>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center; color: #666;">
+    <p>Откройте <a href="http://localhost:8001/index.html">основной курс</a> чтобы увидеть обновленные заголовки</p>
+  </div>
+</body>
+</html>
