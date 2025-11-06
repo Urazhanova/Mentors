@@ -9,20 +9,18 @@
 
   <title>Team Lead Academy | Онлайн-курс по лидерству</title>
 
-  <!-- ========== CSS FILES ========== -->
+  <!-- CSS Files -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/layouts.css">
 
-  <!-- ========== CDN LIBRARIES ========== -->
-  <!-- Font Awesome Icons (local) -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="fonts/css/all.min.css">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS (для утилит) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -39,41 +37,65 @@
   </script>
 </head>
 <body>
-  <!-- ========== MAIN APP CONTAINER ========== -->
+  <!-- Main App Container -->
   <div id="app">
 
-    <!-- ========== HEADER ========== -->
+    <!-- Header -->
     <header class="header">
       <div class="header-logo">
-        👨‍🎓 Team Lead Academy
+        <i class="fas fa-graduation-cap"></i> Team Lead Academy
       </div>
       <div class="header-progress">
         Урок <span id="currentLessonNumber">1</span> из <span id="totalLessonNumber">12</span>
       </div>
+      <!-- Hamburger Menu Button -->
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </header>
 
-    <!-- ========== PROGRESS BAR ========== -->
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar-nav" class="sidebar-nav">
+      <div class="sidebar-header">
+        <button id="close-sidebar-btn" class="close-sidebar-btn" aria-label="Закрыть меню">×</button>
+      </div>
+
+      <div class="sidebar-content">
+        <h3 class="sidebar-title">📚 Уроки</h3>
+        <ul id="lessons-list" class="lessons-list">
+          <!-- Динамически заполняется JavaScript -->
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+          <li><a href="#" class="sidebar-link">⚙️ Настройки</a></li>
+          <li><a href="#" class="sidebar-link">❓ Справка</a></li>
+          <li><a href="#" class="sidebar-link">👤 О курсе</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Progress Bar -->
     <div class="progress-container" style="margin: 0;">
       <div class="progress-bar" id="globalProgress" style="width: 0%"></div>
     </div>
 
-    <!-- ========== MAIN CONTENT AREA ========== -->
-    <!-- Screens will be dynamically generated from lessons.json -->
-    <main class="container" id="mainContent" style="min-height: calc(100vh - var(--header-height));">
-      <!-- Dynamic content will be inserted here -->
+    <!-- Main Content Area -->
+    <main class="container" id="mainContent" style="min-height: calc(100vh - var(--header-height));"></main>
 
-      <!-- All screens are now dynamically generated from lessons.json -->
-      <!-- Screens will be inserted here by the ScreenRenderer and Navigation modules -->
-
-    </main>
-
-    <!-- ========== FOOTER ========== -->
+    <!-- Footer -->
     <footer class="footer">
       <p>&copy; 2025 Team Lead Academy. Все права защищены.</p>
     </footer>
   </div>
 
-  <!-- ========== SCORM HIDDEN IFRAME ========== -->
+  <!-- SCORM Hidden Iframe -->
   <iframe
     id="scormIframe"
     name="scormIframe"
@@ -81,7 +103,10 @@
     src="about:blank">
   </iframe>
 
-  <!-- ========== JAVASCRIPT FILES ========== -->
+  <!-- JavaScript Files -->
+  <!-- Debug Console (shows logs on page) -->
+  <script src="js/debug-console.js"></script>
+
   <!-- Utilities (must load first) -->
   <script src="js/utilities.js"></script>
 
@@ -97,6 +122,9 @@
   <!-- Navigation (uses Screen Renderer) -->
   <script src="js/navigation.js"></script>
 
+  <!-- Sidebar Menu (hamburger navigation) -->
+  <script src="js/sidebar-menu.js"></script>
+
   <!-- Quiz Logic -->
   <script src="js/quiz.js"></script>
 
@@ -106,7 +134,7 @@
   <!-- Timeline -->
   <script src="js/timeline.js"></script>
 
-  <!-- Debug Loader (diagnostics) -->
+  <!-- Debug Loader -->
   <script src="js/debug-loader.js"></script>
 
   <!-- Main App -->
