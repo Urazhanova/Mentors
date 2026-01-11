@@ -1,0 +1,59 @@
+.round-table-container {
+    position: relative;
+    width: 600px;
+    height: 400px;
+    margin: 0 auto;
+    perspective: 1000px;
+    /* 3D effect */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-surface {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+    transform: rotateX(60deg) translateY(50px);
+    border-radius: 50%;
+    /* border: 1px solid rgba(255,255,255,0.05); */
+}
+
+/* Positioning - Hardcoded for 3 characters for now */
+.characters-orbit {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.orbit-position {
+    position: absolute;
+    transition: all 0.5s ease;
+}
+
+/* 
+  Left: Tesla
+  Center: Sherlock
+  Right: Mozart
+*/
+
+.pos-0 {
+    /* Left */
+    top: 100px;
+    left: 50px;
+}
+
+.pos-1 {
+    /* Center */
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pos-2 {
+    /* Right */
+    top: 100px;
+    right: 50px;
+}

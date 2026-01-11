@@ -1,0 +1,41 @@
+    max-width: 80%;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    line-height: 1.5;
+    font-size: 1rem;
+    /* DEBUG STYLES */
+    border: 2px solid red !important;
+    background: green !important;
+    opacity: 1 !important;
+    /* animation: fadeIn 0.5s ease-out forwards; */
+
+    .user-bubble {
+        align-self: flex-end;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-top-right-radius: 4px;
+        margin-left: auto;
+    }
+
+    .char-bubble {
+        align-self: flex-start;
+        background: rgba(20, 20, 28, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 4px solid transparent;
+        /* Colored by prop */
+        backdrop-filter: blur(10px);
+        border-top-left-radius: 4px;
+    }
+
+    .bubble-author {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .bubble-content {
+        white-space: pre-wrap;
+    }
